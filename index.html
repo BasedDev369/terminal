@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BasedDev Dashboard</title>
+    <!-- Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              // Dynamic Base Colors (mapped to 'zinc' classes for compatibility)
+              zinc: {
+                50: 'rgb(var(--color-base-50) / <alpha-value>)',
+                100: 'rgb(var(--color-base-100) / <alpha-value>)',
+                200: 'rgb(var(--color-base-200) / <alpha-value>)',
+                300: 'rgb(var(--color-base-300) / <alpha-value>)',
+                400: 'rgb(var(--color-base-400) / <alpha-value>)',
+                500: 'rgb(var(--color-base-500) / <alpha-value>)',
+                600: 'rgb(var(--color-base-600) / <alpha-value>)',
+                700: 'rgb(var(--color-base-700) / <alpha-value>)',
+                800: 'rgb(var(--color-base-800) / <alpha-value>)',
+                900: 'rgb(var(--color-base-900) / <alpha-value>)',
+                950: 'rgb(var(--color-base-950) / <alpha-value>)',
+              },
+              // Dynamic Primary Color
+              primary: {
+                DEFAULT: 'rgb(var(--color-primary-500) / <alpha-value>)',
+                50: 'rgb(var(--color-primary-50) / <alpha-value>)',
+                100: 'rgb(var(--color-primary-100) / <alpha-value>)',
+                200: 'rgb(var(--color-primary-200) / <alpha-value>)',
+                300: 'rgb(var(--color-primary-300) / <alpha-value>)',
+                400: 'rgb(var(--color-primary-400) / <alpha-value>)',
+                500: 'rgb(var(--color-primary-500) / <alpha-value>)',
+                600: 'rgb(var(--color-primary-600) / <alpha-value>)',
+                700: 'rgb(var(--color-primary-700) / <alpha-value>)',
+                800: 'rgb(var(--color-primary-800) / <alpha-value>)',
+                900: 'rgb(var(--color-primary-900) / <alpha-value>)',
+                950: 'rgb(var(--color-primary-950) / <alpha-value>)',
+              }
+            },
+            borderRadius: {
+              lg: 'var(--radius)',
+              xl: 'calc(var(--radius) + 4px)',
+              '2xl': 'calc(var(--radius) + 8px)',
+            },
+            transitionTimingFunction: {
+              'anticipate': 'cubic-bezier(0.6, -0.28, 0.735, 0.045)',
+              'snappy': 'cubic-bezier(0.075, 0.82, 0.165, 1)',
+            },
+            keyframes: {
+              'fade-in-up': {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              'scale-in': {
+                '0%': { transform: 'scale(0.95)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              },
+              'border-shimmer': {
+                '0%': { transform: 'rotate(0deg)' },
+                '100%': { transform: 'rotate(360deg)' }
+              }
+            },
+            animation: {
+              'fade-in-up': 'fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'scale-in': 'scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'border-shimmer': 'border-shimmer 4s linear infinite',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      /* Custom scrollbar for sleek look */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #27272a;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #3f3f46;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      :root {
+        --radius: 0.75rem;
+        /* Default Zinc Palette (RGB) */
+        --color-base-50: 250 250 250;
+        --color-base-100: 244 244 245;
+        --color-base-200: 228 228 231;
+        --color-base-300: 212 212 216;
+        --color-base-400: 161 161 170;
+        --color-base-500: 113 113 122;
+        --color-base-600: 82 82 91;
+        --color-base-700: 63 63 70;
+        --color-base-800: 39 39 42;
+        --color-base-900: 24 24 27;
+        --color-base-950: 9 9 11;
+
+        /* Default Primary (Blue) */
+        --color-primary-50: 239 246 255;
+        --color-primary-100: 219 234 254;
+        --color-primary-200: 191 219 254;
+        --color-primary-300: 147 197 253;
+        --color-primary-400: 96 165 250;
+        --color-primary-500: 59 130 246;
+        --color-primary-600: 37 99 235;
+        --color-primary-700: 29 78 216;
+        --color-primary-800: 30 64 175;
+        --color-primary-900: 30 58 138;
+        --color-primary-950: 23 37 84;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "recharts": "https://esm.sh/recharts@^2.12.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-400 font-sans antialiased overflow-hidden h-screen selection:bg-primary-500 selection:text-white transition-colors duration-150 ease-snappy">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
